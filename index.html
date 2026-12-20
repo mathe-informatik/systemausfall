@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<title>System-Glitch: Rettet die Rechenzentrale!</title>
+<meta name="claude:search" content="Mathe-Escape-Spiel für Tablets, Klassen 4 bis 6. Sechs Level mit Rechnen, Brüchen, Mustern, Offline-Backup mit dem Mathebuch, Mini-Pac-Man und Endcode. Hacker-Look mit Musik, Soundeffekten und Maskottchen Kilo.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<style>
+:root{color-scheme:dark;--bg:#070b14;--ph:#0e1420;--ink:#e8eefc;--ac:#37e6b0;--wa:#ffd166;--er:#ff6b6b;--ln:#33415c}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:18px/1.4 system-ui,sans-serif;overflow:hidden}
+body{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+#bg{position:fixed;inset:0;z-index:0}
+#title{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:20px;background:#070b14cc}
+#title h1{font:800 clamp(34px,7vw,72px)/1 ui-monospace,monospace;margin:0;color:var(--ac);animation:gl 2.2s infinite}
+@keyframes gl{0%,90%,100%{text-shadow:0 0 18px #37e6b0}92%{text-shadow:-5px 0 #ff6b6b,5px 0 #4aa3ff;transform:translateX(4px)}95%{text-shadow:5px 0 #ff6b6b,-5px 0 #4aa3ff;transform:translateX(-4px)}}
+#app{position:relative;z-index:1;display:flex;flex-direction:column;height:100%;max-width:1150px;margin:0 auto;padding:10px;gap:10px}
+.top{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.sg{font:700 14px ui-monospace,monospace}.sg b{color:var(--wa)}
+.pb{flex:1;min-width:120px;height:14px;border:2px solid var(--ln);border-radius:8px;overflow:hidden}.pb i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--er),var(--wa),var(--ac));transition:width .8s}
+.nv{display:flex;gap:6px}.nv button{width:48px;height:48px;border-radius:12px;border:2px solid var(--ln);background:var(--ph);color:var(--ink);font:800 20px system-ui}
+.nv button.on{border-color:var(--ac);color:var(--ac);box-shadow:0 0 12px #37e6b080}.nv button:disabled{opacity:.25}
+main{flex:1;display:grid;grid-template-columns:1fr 1.6fr;gap:12px;min-height:0}
+@media(max-width:760px){main{grid-template-columns:1fr}#kl{display:none}}
+.pnl{background:#0e1420ee;border:2px solid var(--ln);border-radius:20px;padding:16px;overflow:auto}
+#kl{display:flex;flex-direction:column;gap:12px}
+#kilo{font-size:84px;text-align:center;animation:bob 2s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-8px)}}
+#say{background:#16213a;border-radius:16px;padding:12px;font-size:19px;min-height:84px;border:1px dashed var(--ln)}
+#lg{font:700 16px ui-monospace,monospace;color:var(--wa);line-height:1.8}
+#card{animation:in .35s}@keyframes in{from{opacity:0;transform:translateX(30px)}}
+#card.sh{animation:sh .4s}@keyframes sh{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+h2{margin:0 0 8px;font-size:24px;color:var(--ac)}.q{font-size:clamp(22px,3.4vw,32px);margin:10px 0}
+.strip{display:flex;gap:5px;margin:10px 0}.strip i{flex:1;height:44px;border:3px solid var(--ink);border-radius:6px}.strip i.f{background:var(--ac)}
+#dsp{font:800 38px ui-monospace,monospace;text-align:center;background:#05080f;border:3px solid var(--ln);border-radius:14px;padding:8px;min-height:62px;letter-spacing:4px;color:var(--wa)}
+.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px;max-width:380px;margin-inline:auto}
+button{font-family:inherit;cursor:pointer}
+.kp button,.ft button,.dp button,.big{border:0;border-radius:14px;background:var(--ln);color:var(--ink);font-weight:800;box-shadow:0 4px 0 #0008}
+.kp button{height:58px;font-size:26px}.ft{display:flex;gap:8px}.ft button{flex:1;height:56px;font-size:17px}
+button:active{transform:translateY(3px);box-shadow:none}.go{background:var(--ac)!important;color:#05231a!important}
+.big{padding:16px 28px;font-size:22px}
+canvas#cv{width:min(100%,420px,48vh);display:block;margin:0 auto;border-radius:12px;background:#000;touch-action:none}
+.dp{display:grid;grid-template-columns:repeat(3,70px);gap:6px;justify-content:center;margin-top:8px}.dp button{height:54px;font-size:24px}
+#ov{position:fixed;inset:0;z-index:6;display:none;align-items:center;justify-content:center;background:#070b14e6;text-align:center;padding:20px}
+.fr{font:800 64px ui-monospace,monospace;color:var(--wa);animation:pop .6s}@keyframes pop{0%{transform:scale(.2)}70%{transform:scale(1.25)}}
+#ov h1{font-size:clamp(26px,5vw,48px);color:var(--ac);margin:0 0 10px}
+#hr{position:relative;overflow:hidden}#hr u{position:absolute;left:0;bottom:0;height:5px;width:0;background:var(--er)}#hr.h u{width:100%;transition:width 2s linear}
+.cf{position:fixed;top:-30px;z-index:9;font-size:28px;animation:fall 3.5s linear forwards}@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+.tmr{font:800 26px ui-monospace,monospace;color:var(--wa)}.sp{font-size:20px;opacity:0;animation:fi 1s forwards}@keyframes fi{to{opacity:1}}
+#wn{position:fixed;inset:0;z-index:4;pointer-events:none}body.wn #wn{animation:pu 1s infinite}@keyframes pu{50%{box-shadow:inset 0 0 90px 10px #ff6b6bbb}}
+body.gx #app{animation:gx .4s 4}@keyframes gx{20%{transform:translateX(-8px) skewX(4deg);filter:hue-rotate(90deg)}60%{transform:translateX(8px) skewX(-4deg);filter:hue-rotate(-90deg) invert(.15)}}
+.ti{width:100%;font-size:28px;padding:12px;text-align:center;border-radius:12px;border:3px solid var(--ln);background:#05080f;color:var(--ink);-webkit-user-select:text;user-select:text}
+small{opacity:.7}
+</style></head><body>
+<canvas id="bg"></canvas>
+<div id="title"><h1>SYSTEM-GLITCH</h1><div style="font-size:26px">Rettet die Rechenzentrale!</div><div style="max-width:420px">📝 Stift und Heft bereit? Teil-Codes werden im System nicht gespeichert – schreibt sie auf!</div><button class="big go" onclick="startGame()">▶ SYSTEM STARTEN</button><small>Ton an – es gibt Musik 🎵</small></div>
+<div id="story" style="display:none;position:fixed;inset:0;z-index:5;background:#070b14ee;align-items:center;justify-content:center;padding:20px;overflow:auto"><div class="pnl" style="max-width:640px"><h2>📖 Die Geschichte</h2><p class="sp">Heute früh, 8:00 Uhr. In der Rechenzentrale eurer Schule ist ein <b>Zahlen-Virus</b> ausgebrochen! Zahlen rutschen, Brüche zerfallen, Muster brechen auseinander.</p><p class="sp" style="animation-delay:2s">Der Bildschirm wird schon dunkel. Der Sand in der Sanduhr läuft ⏳ In <b>15 Minuten</b> fährt das System für immer herunter – dann ist alles verloren.</p><p class="sp" style="animation-delay:4s">Nur ihr könnt es retten! Löst die 6 Level, repariert jeden Patch und schreibt jeden Teil-Code in euer Heft. Mit dem Endcode findet ihr im Klassenraum eure <b>Belohnung</b>. 🎁 Das Virus breitet sich aus – ihr müsst euch beeilen!</p><p class="sp" style="animation-delay:6s">⚠️ Ein Fehler wirft euch an den Anfang des Levels zurück. Arbeitet zusammen: Rechner, Prüfer, Scanner!</p><button id="sb" class="big go" disabled onclick="toLogin()" style="margin-top:10px">Lest die Geschichte …</button></div></div>
+<div id="login" style="display:none;position:fixed;inset:0;z-index:5;background:#070b14ee;align-items:center;justify-content:center;padding:20px;overflow:auto"><div class="pnl" style="max-width:520px;width:100%;text-align:center"><h2>🔐 ZUGANG NUR FÜR RETTER-TEAMS</h2><div id="l1"><p>Wie heißt eure Stammgruppe?</p><input id="gi" class="ti" placeholder="Stammgruppe" autocomplete="off" onkeydown="event.key=='Enter'&&checkG()"><div id="lm" style="min-height:30px;color:var(--er);margin:6px 0"></div><button class="big go" onclick="checkG()">ZUGANG PRÜFEN</button></div><div id="l2" style="display:none"><p id="lw" style="color:var(--ac);font-size:22px"></p><p>Wie heißt euer Team?</p><input id="ti" class="ti" maxlength="20" placeholder="Teamname" autocomplete="off" onkeydown="event.key=='Enter'&&go2()"><button class="big go" onclick="go2()">▶ MISSION STARTEN – DIE ZEIT LÄUFT</button></div></div></div>
+<div id="dim" style="position:fixed;inset:0;z-index:4;background:#000;opacity:0;pointer-events:none;transition:opacity 1s"></div><div id="wn"></div><div id="vb" style="position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:7;display:none;background:#b00020;color:#fff;font:800 20px ui-monospace,monospace;padding:10px 18px;border-radius:12px;text-align:center"></div>
+<div id="app" hidden>
+<div class="top"><span class="sg">SIGNAL: <b id="sg">INSTABIL</b></span><span class="tmr"><span id="hg">⏳</span> <b id="tm">15:00</b></span><span class="tmr" style="color:var(--er);font-size:18px">🦠 <b id="vr">0</b> %</span><div class="pb"><i id="pb"></i></div><div class="nv" id="nv"></div></div>
+<main><div class="pnl" id="kl"><div id="kilo">🤖</div><div id="say"></div><div id="lg"></div></div><div class="pnl" id="rt"><div id="card"></div></div></main>
+<div class="ft" id="ft"></div>
+<div class="ft"><button id="hr">⏻ Kaltstart (2 s halten)<u></u></button><button id="mu" style="flex:0 0 70px">🔊</button></div>
+</div>
+<div id="ov"><div id="ovc"></div></div>
+<div id="ov2" style="position:fixed;inset:0;z-index:8;display:none;align-items:center;justify-content:center;background:#000c"><div class="pnl" style="max-width:340px;text-align:center"><b>KALTSTART</b><p>Wirklich gesamten Fortschritt löschen? Alle Patches und Teil-Codes gehen verloren.</p><div class="ft"><button style="background:var(--er)" onclick="hard()">Ja, löschen</button><button onclick="$('ov2').style.display='none'">Abbrechen</button></div></div></div>
+<script>
+// ===== Einstellungen für die Lehrkraft =====
+const BOOK=417; // dreistellige Zahl aus dem Mathebuch (Cornelsen, Dreifach)
+const TREASURE='System gerettet! Eure Belohnung wartet im Klassenraum – sucht sie jetzt!';
+// ============================================
+const $=id=>document.getElementById(id);
+const FRAG=[5,3,8,BOOK,2],FIN=FRAG.join(''),NAMES=['L1','L2','L3','B','L5'];
+const KS=['Kern gestört! Schreibt die Teil-Codes mit, sonst verliere ich den Faden.','Brüche kippen! Schau zuerst auf den ganzen Streifen.','Muster erkennen – dann schließen wir die Lücke im Code.','Signal weg! Such das Mathebuch im Raum, nimm deine Niveau-Spur – ich warte hier.','Firewall! Dein Schild hängt von euren Patches ab.','Fast geschafft – setzt den Code aus dem Heft zusammen!'];
+const L=[
+{n:'Diagnose',q:[{t:'Der Zähler zeigt 4 · 12 + 9. Wie lautet der echte Wert?',a:57,h:'Punkt vor Strich: erst 4 · 12 rechnen.'},{t:'Fehlerprotokoll: 100 − 38 = 72. Was ist richtig?',a:62,h:'Rechne 100 − 40 und gib 2 dazu.'},{t:'Der Speicher rechnet 245 + 378. Wie lautet das Ergebnis?',a:623,h:'Erst die Hunderter, dann Zehner und Einer.'},{t:'Das System meldet 6 · 7 · 2. Wie viel ist das?',a:84,h:'Rechne erst 6 · 7.'},{t:'Der Datenblock hat 156 Einheiten für 4 Server: 156 : 4 = ?',a:39,h:'Rechne 160 : 4 und ziehe 1 ab.'}]},
+{n:'Brüche & Anteile',q:[{t:'Der Streifen hat 8 Teile, 3 sind repariert. Wie viele Teile fehlen noch?',a:5,s:[8,3],h:'Schau auf den ganzen Streifen: 8 − 3.'},{t:'Wie viel ist ¼ von 20?',a:5,h:'Teile 20 in 4 gleiche Teile.'},{t:'Der Streifen hat 10 Teile, 7 sind repariert. Wie viele Teile fehlen noch?',a:3,s:[10,7],h:'Rechne 10 − 7.'},{t:'Wie viel ist ½ von 36?',a:18,h:'Teile 36 durch 2.'},{t:'Wie viel ist ¾ von 20?',a:15,h:'Erst 20 : 4, dann mal 3.'}]},
+{n:'Muster & Logik',q:[{t:'Ergänze die Folge: 3, 6, 12, 24, ?',a:48,h:'Was passiert von Zahl zu Zahl?'},{t:'Ergänze die Folge: 2, 5, 8, 11, ?',a:14,h:'Immer die gleiche Zahl dazu.'},{t:'Ergänze die Folge: 3, 5, 7, ?, 11',a:9,h:'Immer + 2.'},{t:'Ergänze die Folge: 100, 90, 80, 70, ?',a:60,h:'Immer − 10.'},{t:'Ergänze die Folge: 1, 4, 9, 16, ?',a:25,h:'1 · 1, 2 · 2, 3 · 3 … wie geht es weiter?'}]},
+{n:'Signalabbruch'},{n:'Firewall'},{n:'Endcode'}];
+const OVT=['PATCH 1 INSTALLIERT','PATCH 2 INSTALLIERT','PATCH 3 INSTALLIERT','BACKUP GELADEN','FIREWALL DURCHBROCHEN'];
+const T0=900,fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0'); // T0 = Zeit in Sekunden (900 = 15 Min.)
+let S,A,N0,mute=false,st=0,pt;
+// ---- Audio ----
+function ac(){if(!A){A=new(window.AudioContext||window.webkitAudioContext)();const b=A.createBuffer(1,A.sampleRate,A.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;N0=b;setInterval(seq,140)}if(A.state=='suspended')A.resume()}
+function tone(f,d,ty,v,sl){if(mute||!A)return;const o=A.createOscillator(),g=A.createGain(),t=A.currentTime;o.type=ty;o.frequency.setValueAtTime(f,t);if(sl)o.frequency.exponentialRampToValueAtTime(sl,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(A.destination);o.start(t);o.stop(t+d)}
+function nz(d,v,hp){if(mute||!A)return;const s=A.createBufferSource(),g=A.createGain(),f=A.createBiquadFilter(),t=A.currentTime;s.buffer=N0;f.type='highpass';f.frequency.value=hp;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(f);f.connect(g);g.connect(A.destination);s.start(t);s.stop(t+d)}
+const BS=[55,55,55,55,65,65,73,73],AR=[220,262,330,262,220,294,349,294,196,247,294,247,175,220,262,220];
+function seq(){if(mute||!S||!S.on)return;const i=st++%16,l=S.lv;
+ if(i%2==0)tone(BS[i>>1],.25,'triangle',.2);
+ tone(AR[i],.12,'square',.04);
+ if(l>=1&&i%4==0)tone(110,.15,'sine',.3,40);
+ if(l>=2&&i%8==4)nz(.12,.12,1500);
+ if(l>=2&&i%2==1)nz(.03,.05,7000);
+ if(l>=4&&i%4==2)tone(AR[(i+5)%16]*2,.1,'square',.035)}
+const sfx={ok(){[523,659,784].forEach((f,k)=>setTimeout(()=>tone(f,.15,'square',.1),k*90))},no(){tone(180,.3,'sawtooth',.13,60)},win(){[523,659,784,1047,784,1047].forEach((f,k)=>setTimeout(()=>tone(f,.22,'square',.11),k*120))},dot(){tone(880,.05,'square',.06)},hit(){tone(300,.4,'sawtooth',.15,50);nz(.3,.12,500)},k(){tone(660,.04,'square',.05)}};
+// ---- Hintergrund ----
+const bg=$('bg'),bx=bg.getContext('2d');let cols;
+function rs(){bg.width=innerWidth;bg.height=innerHeight;cols=Array.from({length:Math.ceil(innerWidth/20)},()=>Math.random()*50)}rs();addEventListener('resize',rs);
+setInterval(()=>{bx.fillStyle='#070b14dd';bx.fillRect(0,0,bg.width,bg.height);bx.fillStyle='#37e6b055';bx.font='16px monospace';cols.forEach((y,i)=>{bx.fillText(Math.floor(Math.random()*10),i*20,y*20);cols[i]=y*20>bg.height&&Math.random()>.95?0:y+1})},90);
+// ---- Spiel ----
+function startGame(){ac();$('title').style.display='none';$('story').style.display='flex';S.on=1;sfx.ok();$('sb').disabled=true;$('sb').textContent='Lest die Geschichte …';setTimeout(()=>{$('sb').disabled=false;$('sb').textContent='▶ WEITER – ZUGANG PRÜFEN'},8000);if(!window.tt)window.tt=setInterval(tickT,1000)}
+const GR={Alpakas:['alpaka','alpakas'],Pandas:['panda','pandas'],Füchse:['fuchs','fuchse','füchse'],Bienen:['biene','bienen'],Känguru:['känguru','kängurus'],Schanabis:['schanabi','schanabis'],Schabeltiere:['schabeltier','schabeltiere','schnabeltier','schnabeltiere'],Axolothl:['axolothl','axolothls','axolotl','axolotls'],Kolas:['kola','kolas','koala','koalas'],Capybaras:['capybara','capybaras'],Löwen:['löwe','löwen'],Jaguar:['jaguar','jaguare','jaguars'],Faultiere:['faultier','faultiere']};
+const nrm=s=>s.toLowerCase().replace(/\s+/g,'').replace(/ä/g,'a').replace(/ö/g,'o').replace(/ü/g,'u').replace(/ß/g,'ss').replace(/ae/g,'a').replace(/oe/g,'o').replace(/ue/g,'u');
+function toLogin(){sfx.k();$('story').style.display='none';$('login').style.display='flex';$('gi').focus()}
+function checkG(){const v=nrm($('gi').value);if(!v)return;const k=Object.keys(GR).find(g=>GR[g].some(x=>nrm(x)===v));if(k){S.grp=k;sfx.ok();$('l1').style.display='none';$('l2').style.display='block';$('lw').textContent=`✔ Zugriff erlaubt – willkommen, ${k}!`;$('ti').focus()}else{sfx.no();$('lm').textContent='ZUGRIFF VERWEIGERT – diese Stammgruppe kennt das System nicht. Prüft die Schreibweise!'}}
+function go2(){const t=$('ti').value.trim();if(t.length<2){sfx.no();return}S.team=t;$('login').style.display='none';begin()}
+function begin(){$('story').style.display='none';$('app').hidden=false;S.run=1;S.t=T0;clock();sfx.win();r()}
+function init(){const on=S?S.on:0;S={lv:0,max:0,qi:0,hint:[0,0,0],inp:'',say:'',on,run:0,t:T0,lock:0};if(on)r()}
+function r(){clearInterval(pt);const i=S.lv,solved=i<S.max;S.inp='';S.lock=0;if(!S.say)S.say=solved?'':KS[i];
+ $('lg').innerHTML=`🐾 ${S.grp} – Team ${S.team}<br>📝 LOGBUCH<br>`+NAMES.map((n,k)=>`${n}: ${k<S.max?FRAG[k]:'?'}`).join(' · ');
+ $('pb').style.width=Math.round(S.max/6*100)+'%';
+ $('nv').innerHTML=[0,1,2,3,4,5].map(k=>`<button class="${k==i?'on':''}" ${k>S.max?'disabled':''} onclick="go(${k})">${k+1}</button>`).join('');
+ $('sg').textContent=S.max>=6?'STABIL':S.max>=3?'SCHWACH':'INSTABIL';$('say').textContent=S.say;
+ const kp='<div id="dsp"></div><div class="kp">'+[1,2,3,4,5,6,7,8,9,'⌫',0,'OK'].map(k=>`<button class="${k=='OK'?'go':''}" onclick="key('${k}')">${k}</button>`).join('')+'</div>';
+ let h='',f='';
+ if(S.max>=6&&i==5)h=`<h2>Level 6 – Freigeschaltet</h2><div class="fr" style="text-align:center">🎁</div><p class="q">${TREASURE}</p><p>🏆 ${S.grp} – Team ${S.team}</p><p>⏱️ Gerettet mit ${fmt(S.t)} Restzeit!</p>`;
+ else if(solved)h=`<h2>Level ${i+1} – ${L[i].n}</h2><p class="q">✔ Diese Stufe ist repariert.</p><div class="fr">${NAMES[i]} = ${FRAG[i]}</div><small>Steht das im Heft?</small>`;
+ else if(i<3){const q=L[i].q[S.qi];h=`<h2>Level ${i+1} – ${L[i].n}</h2><small>Aufgabe ${S.qi+1} von ${L[i].q.length}</small><p class="q">${q.t}</p>${q.s?'<div class="strip">'+Array.from({length:q.s[0]},(_,k)=>`<i class="${k<q.s[1]?'f':''}"></i>`).join('')+'</div>':''}${kp}`;f='z'}
+ else if(i==3){h=`<h2>Level 4 – Signalabbruch</h2><p class="q"><b>VERBINDUNG UNTERBROCHEN – NUTZT DAS MATHEBUCH (DREIFACH) IM RAUM.</b></p><p>Findet die markierte Stelle in eurem Buch (Spur 1, 2 oder 3) und tippt den dreistelligen Backup-Code ein.</p>${kp}`;f='z'}
+ else if(i==4){const sh=Math.min(3,1+S.hint.filter(x=>!x).length);h=`<h2>Level 5 – Firewall-Durchbruch</h2><p>Sammle alle 10 Punkte, weiche den Geistern aus! 🛡️ Schild: <b>${sh}</b> (+1 pro Level ohne Hinweis)</p><canvas id="cv" width="432" height="432"></canvas><div class="dp"><span></span><button onclick="mv(0,-1)">▲</button><span></span><button onclick="mv(-1,0)">◀</button><button onclick="mv(0,1)">▼</button><button onclick="mv(1,0)">▶</button></div>`;setTimeout(()=>pac(sh),0)}
+ else{h=`<h2>Level 6 – Koordinaten-Freischaltung</h2><p class="q">Setzt die Teil-Codes aus dem Heft zu einer Zahl zusammen: L1, L2, L3, B, L5 – ohne Leerzeichen.</p>${kp}`;f='z'}
+ $('card').innerHTML=h;$('card').style.animation='none';void $('card').offsetWidth;$('card').style.animation='';
+ $('ft').innerHTML=(i>0?`<button onclick="go(${i-1})">◀ Zurück</button>`:'')+(!solved?`<button onclick="hint()">💡 Hinweis</button><button onclick="S.qi=0;S.say='Neuer Versuch.';r()">↻ Modul neu</button>`:i<5&&i<S.max?`<button class="go" onclick="go(${i+1})">Weiter ▶</button>`:'');
+ if(f=='z')show()}
+function go(k){sfx.k();S.lv=k;S.qi=0;S.say='';r()}
+function show(){const d=$('dsp');if(d)d.textContent=S.inp||'_'}
+function key(k){if(S.lock)return;sfx.k();if(k=='OK')return chk();if(k=='⌫')S.inp=S.inp.slice(0,-1);else if(S.inp.length<8)S.inp+=k;show()}
+document.addEventListener('keydown',e=>{if(!S||!S.on)return;const k={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];if(k&&S.lv==4){e.preventDefault();return mv(...k)}if($('dsp')){if(/^\d$/.test(e.key))key(e.key);else if(e.key=='Backspace')key('⌫');else if(e.key=='Enter')key('OK')}});
+function hint(){const i=S.lv;sfx.k();if(i<3){S.hint[i]=1;S.say='Kurz prüfen – '+L[i].q[S.qi].h}else if(i==3)S.say='Suche die markierte Seite oder Zahl im Buch.';else if(i==4)S.say='Merke dir die Wege der Geister und lauf in die Lücken.';else S.say='Alle Teil-Codes stehen im Logbuch – im Heft!';$('say').textContent=S.say}
+function bad(m){const c=$('card');c.style.animation='none';void c.offsetWidth;c.style.animation='sh .4s';S.say=m;$('say').textContent=m;sfx.no()}
+function done(i){S.max=Math.max(S.max,i+1);clock();sfx.win();$('ovc').innerHTML=`<h1>${OVT[i]}</h1><div class="fr">${NAMES[i]} = ${FRAG[i]}</div><p style="font-size:24px">📝 Schreibt das jetzt in euer Heft!</p><p>🔆 Der Bildschirm wird wieder heller! ⏳ Noch ${fmt(S.t)}</p><button class="big go" onclick="nxt()">WEITER ▶</button>`;$('ov').style.display='flex'}
+function nxt(){sfx.k();$('ov').style.display='none';S.lv=Math.min(5,S.lv+1);S.qi=0;S.say='';r()}
+function chk(){const i=S.lv,v=S.inp;if(!v)return;
+ if(i<3){const q=L[i].q[S.qi];if(+v===q.a){if(S.qi<L[i].q.length-1){S.qi++;S.say=`Richtig! Noch ${L[i].q.length-S.qi} Aufgaben.`;sfx.ok();r()}else done(i)}else restart('Fehler im Code! Das Level startet von vorn.')}
+ else if(i==3){if(+v===BOOK)done(3);else{S.inp='';show();bad('Das passt nicht zur Markierung im Buch. Nochmal suchen!')}}
+ else if(i==5){if(v===FIN){S.max=6;S.run=0;$('dim').style.opacity=0;$('wn').style.boxShadow='none';$('vr').textContent=0;document.body.classList.remove('wn');S.say='Freigeschaltet! Jetzt die Belohnung im Klassenraum suchen!';sfx.win();conf();r()}else{S.inp='';show();bad('Code ungültig. Fehlt ein Eintrag im Heft?')}}}
+function virus(){const m=['⚠ VIRUS-ALARM: Das System wird infiziert!','☣ Das Virus frisst den Speicher!','⚠ Noch ein Bereich ist infiziert!','☣ Das Virus breitet sich aus – schnell!'][Math.floor(Math.random()*4)];const b=$('vb');b.textContent=(S.team?S.team+': ':'')+m;b.style.display='block';document.body.classList.add('gx');nz(.5,.15,300);tone(90,.5,'sawtooth',.15,40);setTimeout(()=>{document.body.classList.remove('gx');b.style.display='none'},1800)}
+function restart(m){S.lock=1;S.inp='';show();bad(m);setTimeout(()=>{S.qi=0;S.say='Neustart! Konzentriert euch, ihr schafft das.';r()},1200)}
+function clock(){$('tm').textContent=fmt(S.t);$('hg').textContent=S.t%2?'⏳':'⌛';$('tm').style.color=S.t<120?'var(--er)':'var(--wa)';$('dim').style.opacity=Math.max(0,(1-S.t/T0)*.6-S.max*.05);document.body.classList.toggle('wn',S.t<=120);const vi=Math.max(0,Math.min(99,Math.round((1-S.t/T0)*100)-S.max*5));$('vr').textContent=vi;$('wn').style.boxShadow=`inset 0 0 ${vi*1.5}px ${vi*.4}px #b0002099`}
+function tickT(){if(!S||!S.run)return;S.t--;clock();if(S.t%30==0&&S.t>5)virus();const m={600:'Noch 10 Minuten – ihr seid ein starkes Team!',300:'Noch 5 Minuten! Der Bildschirm wird dunkel – gebt alles!',120:'Nur noch 2 Minuten! Schnell und genau!',60:'LETZTE MINUTE! Ihr schafft das!'}[S.t];if(m){S.say=m;$('say').textContent=m;sfx.hit()}if(S.t<=10&&S.t>0)tone(S.t%2?880:660,.08,'square',.08);if(S.t<=0){S.run=0;over()}}
+function over(){clearInterval(pt);sfx.no();$('dim').style.opacity=.97;$('ovc').innerHTML='<h1 style="color:var(--er)">SYSTEM HERUNTERGEFAHREN</h1><p style="font-size:24px">Die Zeit ist abgelaufen – der Bildschirm ist schwarz. 😢</p><button class="big go" onclick="hard()">NOCHMAL VERSUCHEN</button>';$('ov').style.display='flex'}
+function conf(){for(let k=0;k<50;k++){const e=document.createElement('div');e.className='cf';e.textContent=['🎉','⭐','🎁','✨'][k%4];e.style.left=Math.random()*100+'vw';e.style.animationDelay=Math.random()*1.5+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),5500)}}
+// ---- Pac-Man ----
+const M=['111111111','100000001','101110101','100010001','111010111','100000001','101101101','100000001','111111111'],C=48;
+let P,G,D,lv5,pd=[1,0],mo=0;
+function pac(sh){lv5=sh;reset5(1);pt=setInterval(tick,550);draw();const c=$('cv');let sx,sy;c.onpointerdown=e=>{sx=e.clientX;sy=e.clientY};c.onpointerup=e=>{const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)+Math.abs(dy)<15)return;Math.abs(dx)>Math.abs(dy)?mv(Math.sign(dx),0):mv(0,Math.sign(dy))}}
+function reset5(all){P=[1,1];G=[{p:[7,7],d:[-1,0]},{p:[1,7],d:[0,1]}];if(all)D=[[1,3],[3,1],[3,7],[5,4],[7,2],[7,6],[5,1],[4,7],[1,5],[3,3]]}
+const ok=(x,y)=>M[y]&&M[y][x]==='0';
+function mv(dx,dy){if(S.lv!=4||S.max>4||lv5<=0)return;const x=P[0]+dx,y=P[1]+dy;if(ok(x,y)){pd=[dx,dy];mo^=1;P=[x,y];const n=D.length;D=D.filter(d=>d[0]!=x||d[1]!=y);if(D.length<n)sfx.dot();hit();draw()}}
+function tick(){G.forEach(g=>{let o=[[1,0],[-1,0],[0,1],[0,-1]].filter(d=>ok(g.p[0]+d[0],g.p[1]+d[1]));const nb=o.filter(d=>d[0]!=-g.d[0]||d[1]!=-g.d[1]);if(nb.length)o=nb;g.d=o[Math.floor(Math.random()*o.length)];g.p=[g.p[0]+g.d[0],g.p[1]+g.d[1]]});hit();draw()}
+function hit(){if(!D.length){clearInterval(pt);done(4);return}
+ if(G.some(g=>g.p[0]==P[0]&&g.p[1]==P[1])){lv5--;sfx.hit();if(lv5<=0){clearInterval(pt);restart('Die Firewall hat dich erwischt! Das Level startet von vorn.');return}bad(`Treffer! Noch ${lv5} Leben.`);reset5(0)}}
+function draw(){const c=$('cv');if(!c)return;const x=c.getContext('2d');x.clearRect(0,0,432,432);
+ M.forEach((row,y)=>[...row].forEach((v,xx)=>{if(v=='1'){x.fillStyle='#14306b';x.fillRect(xx*C+2,y*C+2,C-4,C-4);x.strokeStyle='#4aa3ff';x.lineWidth=2;x.strokeRect(xx*C+3,y*C+3,C-6,C-6)}}));
+ x.fillStyle='#ffd166';D.forEach(d=>{x.beginPath();x.arc(d[0]*C+24,d[1]*C+24,7,0,7);x.fill()});
+ const cx=P[0]*C+24,cy=P[1]*C+24,a=mo?.7:.15,dr=Math.atan2(pd[1],pd[0]);x.beginPath();x.moveTo(cx,cy);x.arc(cx,cy,20,dr+a,dr-a+6.283);x.fill();
+ G.forEach((g,k)=>{const gx=g.p[0]*C+24,gy=g.p[1]*C+24;x.fillStyle=k?'#ff9ff3':'#ff6b6b';x.beginPath();x.arc(gx,gy-2,19,Math.PI,0);x.lineTo(gx+19,gy+18);x.lineTo(gx-19,gy+18);x.fill();x.fillStyle='#fff';x.beginPath();x.arc(gx-7,gy-4,5,0,7);x.arc(gx+7,gy-4,5,0,7);x.fill()})}
+// ---- Reset & Ton ----
+let ht;const hb=$('hr');
+hb.onpointerdown=()=>{hb.classList.add('h');ht=setTimeout(()=>{hb.classList.remove('h');$('ov2').style.display='flex'},2000)};
+['pointerup','pointerleave','pointercancel'].forEach(e=>hb.addEventListener(e,()=>{clearTimeout(ht);hb.classList.remove('h')}));
+function hard(){$('ov2').style.display='none';$('ov').style.display='none';$('app').hidden=true;$('login').style.display='none';$('l1').style.display='block';$('l2').style.display='none';$('gi').value='';$('ti').value='';$('lm').textContent='';$('story').style.display='none';$('title').style.display='flex';$('dim').style.opacity=0;$('wn').style.boxShadow='none';document.body.classList.remove('wn');clearInterval(pt);if(S)S.on=0;init()}
+$('mu').onclick=()=>{mute=!mute;$('mu').textContent=mute?'🔇':'🔊'};
+init();
+</script></body></html>
